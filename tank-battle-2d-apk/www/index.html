@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tank Battle 2D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-state="loading">
+  <div id="app">
+    <canvas id="intro-canvas" class="full-canvas"></canvas>
+    <canvas id="game-canvas" class="full-canvas hidden"></canvas>
+
+    <!-- LOADING SCREEN -->
+    <section id="screen-loading" class="screen active">
+      <div class="center-stack">
+        <h1 class="game-title">TANK BATTLE 2D</h1>
+        <div class="steel-panel loading-box">
+          <div class="loading-row">
+            <span>LOADING ARMORY...</span>
+            <span id="loading-pct" class="tabular">0%</span>
+          </div>
+          <div class="loading-track">
+            <div id="loading-bar" class="loading-fill hazard-stripes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TITLE / MAIN MENU SCREEN -->
+    <section id="screen-title" class="screen">
+      <div class="top-bar">
+        <div class="steel-panel active-unit-box">
+          <span class="kicker">ACTIVE UNIT</span>
+          <strong id="menu-active-tank">M4 Ranger</strong>
+        </div>
+        <div class="steel-panel currency-bar tabular">
+          <span class="coin-text">Coins: <strong id="menu-coins">250</strong></span>
+          <span class="gem-text">Gems: <strong id="menu-gems">5</strong></span>
+          <span class="star-text">Stars: <strong id="menu-stars">0</strong></span>
+        </div>
+      </div>
+
+      <div class="center-stack">
+        <svg viewBox="0 0 560 110" class="logo-svg logo-animate" role="img" aria-label="Tank Battle 2D">
+          <rect x="14" y="12" width="532" height="86" rx="14" fill="rgba(15,23,42,0.85)" stroke="#f59e0b" stroke-width="3" />
+          <text x="280" y="68" text-anchor="middle" fill="#fbbf24" stroke="#0f172a" stroke-width="4" paint-order="stroke" font-size="46" font-weight="900" letter-spacing="3">TANK BATTLE 2D</text>
+        </svg>
+
+        <div class="menu-grid">
+          <button id="btn-play" class="rivet-btn btn-green span-2 big-btn">PLAY MISSION <span id="menu-next-mission">1</span></button>
+          <button id="btn-missions" class="rivet-btn btn-blue">MISSIONS (100)</button>
+          <button id="btn-shop" class="rivet-btn btn-amber">SHOP</button>
+          <button id="btn-achievements" class="rivet-btn btn-purple">ACHIEVEMENTS</button>
+          <button id="btn-settings" class="rivet-btn btn-slate">SETTINGS</button>
+          <button id="btn-daily" class="rivet-btn btn-amber span-2">DAILY REWARD (+300)</button>
+        </div>
+      </div>
+
+      <div class="control-hint">Joystick / WASD Move · Fire / Space Shoot · Rocket · EMP · Back Pause</div>
+    </section>
+
+    <!-- MISSIONS SCREEN -->
+    <section id="screen-missions" class="screen modal-bg">
+      <div class="screen-header">
+        <button id="btn-missions-back" class="rivet-btn btn-slate">Back</button>
+        <h2>CAMPAIGN MAP · 100 MISSIONS</h2>
+        <span id="missions-star-total" class="tabular star-text">0 / 300 Stars</span>
+      </div>
+      <div id="chapter-tabs" class="tab-strip"></div>
+      <div class="missions-layout">
+        <div id="missions-grid" class="missions-grid"></div>
+        <div id="mission-briefing" class="steel-panel briefing-card"></div>
+      </div>
+    </section>
+
+    <!-- SHOP SCREEN -->
+    <section id="screen-shop" class="screen modal-bg">
+      <div class="screen-header">
+        <button id="btn-shop-back" class="rivet-btn btn-slate">Back</button>
+        <h2>ARMORY &amp; GARAGE SHOP</h2>
+        <div class="currency-bar tabular">
+          <span class="coin-text">Coins: <strong id="shop-coins">250</strong></span>
+          <span class="gem-text">Gems: <strong id="shop-gems">5</strong></span>
+        </div>
+      </div>
+      <div id="shop-tabs" class="tab-strip">
+        <button data-shop-tab="tanks" class="rivet-btn btn-amber">Tanks (8)</button>
+        <button data-shop-tab="weapons" class="rivet-btn btn-slate">Weapons</button>
+        <button data-shop-tab="armor" class="rivet-btn btn-slate">Armor</button>
+        <button data-shop-tab="skins" class="rivet-btn btn-slate">Skins (5)</button>
+        <button data-shop-tab="powerups" class="rivet-btn btn-slate">Power-Ups</button>
+      </div>
+      <div id="shop-ad-strip" class="steel-panel ad-strip"></div>
+      <div id="shop-grid" class="shop-grid"></div>
+    </section>
+
+    <!-- ACHIEVEMENTS SCREEN -->
+    <section id="screen-achievements" class="screen modal-bg">
+      <div class="screen-header">
+        <button id="btn-ach-back" class="rivet-btn btn-slate">Back</button>
+        <h2>ACHIEVEMENTS</h2>
+        <span id="ach-count" class="tabular star-text">0 / 34</span>
+      </div>
+      <div id="ach-grid" class="ach-grid"></div>
+    </section>
+
+    <!-- SETTINGS SCREEN -->
+    <section id="screen-settings" class="screen modal-bg">
+      <div class="screen-header">
+        <button id="btn-settings-back" class="rivet-btn btn-slate">Back</button>
+        <h2>SETTINGS</h2>
+        <span>100% Offline APK</span>
+      </div>
+      <div id="settings-body" class="settings-body"></div>
+    </section>
+
+    <!-- GAMEPLAY HUD & TOUCH CONTROLS -->
+    <section id="screen-playing" class="screen hud-layer">
+      <div class="hud-top">
+        <div class="steel-panel hud-vitals">
+          <div class="bar-row">
+            <span class="bar-label hp-c">HP</span>
+            <div class="bar-track"><div id="hud-hp-fill" class="bar-fill hp-bg"></div></div>
+            <span id="hud-hp-text" class="tabular">120</span>
+          </div>
+          <div id="hud-shield-row" class="bar-row">
+            <span class="bar-label sh-c">SHD</span>
+            <div class="bar-track"><div id="hud-shield-fill" class="bar-fill sh-bg"></div></div>
+            <span id="hud-shield-text" class="tabular">0</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label am-c">AMO</span>
+            <div class="bar-track"><div id="hud-ammo-fill" class="bar-fill am-bg"></div></div>
+            <span id="hud-ammo-text" class="tabular">12/12</span>
+          </div>
+        </div>
+
+        <div class="steel-panel hud-objective">
+          <div id="hud-mission-title" class="kicker">Mission 1</div>
+          <div id="hud-objective-text" class="tabular">Eliminate all enemies</div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-hud-mute" class="rivet-btn btn-slate sq-btn" aria-label="Toggle Sound">SFX</button>
+          <button id="btn-hud-pause" class="rivet-btn btn-slate sq-btn" aria-label="Pause">II</button>
+        </div>
+      </div>
+
+      <!-- MULTITOUCH CONTROLS -->
+      <div class="touch-layer">
+        <div id="joy-base" class="joy-base">
+          <div id="joy-knob" class="joy-knob"></div>
+        </div>
+        <div class="right-controls">
+          <div class="mini-abilities">
+            <button id="btn-use-repair" class="rivet-btn btn-green round-sm">REP <span id="hud-rep-cnt">0</span></button>
+            <button id="btn-use-shield" class="rivet-btn btn-blue round-sm">SHD <span id="hud-shd-cnt">0</span></button>
+            <button id="btn-fire-emp" class="rivet-btn btn-purple round-sm">EMP</button>
+            <button id="btn-fire-rocket" class="rivet-btn btn-amber round-sm">RKT</button>
+          </div>
+          <button id="btn-fire-main" class="rivet-btn btn-red round-fire">FIRE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERLAY MODALS -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div id="modal-box" class="steel-panel modal-box"></div>
+    </div>
+
+    <div id="toast-box" class="toast-box hidden"></div>
+  </div>
+
+  <script src="js/save.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/particle.js"></script>
+  <script src="js/bullet.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

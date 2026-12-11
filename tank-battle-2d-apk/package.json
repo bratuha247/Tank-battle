@@ -1,0 +1,22 @@
+{
+  "name": "tank-battle-2d-apk",
+  "version": "1.0.0",
+  "description": "Tank Battle 2D — 100-Mission Offline Android APK built with HTML5 Canvas and Capacitor",
+  "main": "www/js/main.js",
+  "scripts": {
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android",
+    "android:build-debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^6.0.0",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
